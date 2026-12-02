@@ -23,7 +23,7 @@ http://mail.scipy.org/mailman/listinfo/nipy-devel
 Code
 ====
 
-You can find our sources and single-click downloads:
+You can find original sources and single-click downloads:
 
 * `Main repository`_ on Github.
 * Documentation_ for the main DIPY package.
