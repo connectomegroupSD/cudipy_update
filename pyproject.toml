@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cudipy"
+dynamic = ["version"]
+description = "GPU accelerated diffusion MRI utilities in python"
+readme = "README.rst"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "cuDIPY developers", email = "neuroimaging@python.org" }]
+maintainers = [{ name = "Gregory R. Lee", email = "neuroimaging@python.org" }]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Environment :: GPU :: NVIDIA CUDA",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering",
+]
+# Keep in sync with cudipy/info.py.
+# CuPy comes from the cuda12 / cuda13 extras: the plain "cupy" package on PyPI
+# is a source distribution that compiles from scratch.
+dependencies = [
+    "dipy>=1.12.0",
+    "nibabel>=5.0.0",
+    "numpy>=2.0.0",
+    "scipy>=1.13.0",
+]
+
+[project.optional-dependencies]
+cuda12 = ["cupy-cuda12x>=14.2.0"]
+cuda13 = ["cupy-cuda13x>=14.2.0"]
+# GPU Otsu thresholding for cudipy.segment.mask (cuCIM replaces cupyimg)
+mask-cuda12 = ["cucim-cu12>=26.10.0"]
+mask-cuda13 = ["cucim-cu13>=26.10.0"]
+viz = ["matplotlib>=3.8.0"]
+doc = ["matplotlib>=3.8.0"]
+test = ["pytest", "coverage"]
+all = [
+    "cupy-cuda12x>=14.2.0",
+    "cucim-cu12>=26.10.0",
+    "matplotlib>=3.8.0",
+    "pytest",
+    "coverage",
+]
+
+[project.urls]
+Homepage = "https://dipy.org"
+Source = "https://github.com/dipy/cudipy"
+
+[tool.setuptools.dynamic]
+version = { attr = "cudipy.info.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["cudipy*"]

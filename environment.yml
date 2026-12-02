@@ -1,0 +1,21 @@
+# Conda environment for cuDIPY on Python 3.11 (CUDA 12 build of CuPy).
+#   conda env create -f environment.yml
+#   conda activate cudipy
+# For a CUDA 13 driver, swap the two "-cu12"/"cuda12x" packages below for
+# cupy-cuda13x and cucim-cu13.
+name: cudipy
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - numpy==2.4.6
+      - scipy==1.17.1
+      - dipy==1.12.1
+      - nibabel==5.5.0
+      - cupy-cuda12x==14.2.0
+      - cucim-cu12==26.10.0
+      - matplotlib==3.11.2
+      - pytest==9.2.0
+      - -e .

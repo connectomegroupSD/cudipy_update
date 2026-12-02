@@ -1,0 +1,10 @@
+# Exact versions cuDIPY was updated and checked against on Python 3.11.
+# (CUDA 12 build of CuPy; use cupy-cuda13x / cucim-cu13 for a CUDA 13 driver.)
+numpy==2.4.6
+scipy==1.17.1
+dipy==1.12.1
+nibabel==5.5.0
+cupy-cuda12x==14.2.0
+cucim-cu12==26.10.0
+matplotlib==3.11.2
+pytest==9.2.0
